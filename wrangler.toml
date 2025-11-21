@@ -1,0 +1,43 @@
+# Cloudflare Workers configuration for Let's Play Video Games
+# Documentation: https://developers.cloudflare.com/workers/wrangler/configuration/
+
+name = "letsplay-api"
+main = "workers/index.ts"
+compatibility_date = "2024-01-01"
+
+# Account configuration (set via environment or CLI)
+# account_id = ""
+
+[vars]
+ENVIRONMENT = "production"
+
+# KV Namespaces for caching
+# [[kv_namespaces]]
+# binding = "CACHE"
+# id = ""
+
+# D1 Database (alternative to MongoDB for edge)
+# [[d1_databases]]
+# binding = "DB"
+# database_name = "letsplay"
+# database_id = ""
+
+# R2 Storage for images/media
+# [[r2_buckets]]
+# binding = "MEDIA"
+# bucket_name = "letsplay-media"
+
+# Environment-specific settings
+[env.production]
+name = "letsplay-api-prod"
+
+[env.staging]
+name = "letsplay-api-staging"
+
+# Build configuration
+[build]
+command = "npm run build"
+
+# Triggers
+[triggers]
+crons = []
